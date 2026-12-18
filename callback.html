@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GSTORE.TIKTOK — authorization</title>
+<style>body{font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;max-width:640px;margin:48px auto;padding:0 18px;color:#1b1f24}code,textarea{font:14px monospace}textarea{width:100%;height:90px}button{padding:8px 16px;font:inherit;cursor:pointer}.m{color:#666;font-size:14px}</style></head><body>
+<h1>GSTORE.TIKTOK</h1>
+<div id="ok" style="display:none">
+<p>Authorization received. Copy the code below and paste it into the GSTORE.TIKTOK app (Settings → TikTok).<br>Авторизация получена. Скопируйте код и вставьте его в программу GSTORE.TIKTOK (Настройки → TikTok).</p>
+<textarea id="c" readonly></textarea><p><button id="b">Copy / Копировать</button></p>
+<p class="m">This page does not store or send the code anywhere. / Страница ничего не сохраняет и никуда не отправляет.</p></div>
+<div id="no" style="display:none"><p>No authorization code in this address. / В адресе нет кода авторизации.</p><p id="e" class="m"></p></div>
+<p class="m"><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+<script>
+var q=new URLSearchParams(location.search),code=q.get("code");
+if(code){document.getElementById("ok").style.display="block";var t=document.getElementById("c");t.value=code;
+document.getElementById("b").onclick=function(){t.select();try{document.execCommand("copy")}catch(e){}};}
+else{document.getElementById("no").style.display="block";if(q.get("error"))document.getElementById("e").textContent=q.get("error")+" "+(q.get("error_description")||"");}
+</script></body></html>
